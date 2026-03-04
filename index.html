@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Format Sabjek Report Polis</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2a5298;
+        }
+        
+        .info-panel {
+            background: #e8f0fe;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2a5298;
+            font-size: 14px;
+        }
+        
+        .info-panel strong {
+            color: #2a5298;
+        }
+        
+        .data-input-area {
+            border: 2px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f8fafc;
+            margin-bottom: 20px;
+        }
+        
+        .data-input-area textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: vertical;
+            background: white;
+        }
+        
+        .data-input-area textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+        
+        .sample-box {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        
+        .sample-box pre {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #059669;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        
+        .output-area {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 500px;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .output-area pre {
+            margin: 0;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        .stats-bar {
+            background: #334155;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Format Sabjek Report Polis</h1>
+            <p>Khusus untuk format data sabjek</p>
+        </div>
+        
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="card">
+                <h2>📊 Input Data Excel</h2>
+                
+                <div class="info-panel">
+                    <strong>📌 Cara Copy dari Excel:</strong>
+                    <p style="margin-top: 8px;">1. Select data (NAMA, TARIKH LAHIR, NEGARA, JANTINA, NO PASPORT)</p>
+                    <p>2. Tekan <strong>Ctrl+C</strong></p>
+                    <p>3. Paste di bawah dengan <strong>Ctrl+V</strong></p>
+                </div>
+                
+                <div class="data-input-area">
+                    <textarea id="dataTable" placeholder="Paste data dari Excel di sini...">MUHAMMAD YASIN	03.10.1993	IDN	L	E3423026
+ABDUL WAFI	01.07.1997	IDN	L	C9657395
+FATHORROSI ASLAM	01.07.1991	IDN	L	X5664347
+ACHMAD FAWAID	06.04.2002	IDN	L	C8976294
+MUSTOFA	11.07.1987	IDN	L	X6326148
+SYAIFUL BAHRI	06.09.1994	IDN	L	X3367651
+LILIS SUGIANTI	09.08.1997	IDN	P	X3367391
+RUHYATMAN PURNAMA	01.08.2003	IDN	L	E8745874
+ROJALI	06.07.1996	IDN	L	X3600363
+NGUSMAN ALI	08.09.1994	IDN	L	E5319215
+KET SIANG	07.09.1992	IDN	L	E5316719
+LINDA HARTATI	15.10.1979	IDN	P	E4851629
+YUSNIDA MARHAJI	04.12.1981	IDN	P	E5322801
+RINCE DWI NOVELLA	30.06.1979	IDN	P	E5084844</textarea>
+                </div>
+                
+                <div class="sample-box">
+                    <strong>📋 Format Data (Tab-separated):</strong>
+                    <pre>NAMA [TAB] TARIKH LAHIR [TAB] NEGARA [TAB] JANTINA [TAB] NO PASPORT</pre>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="formatSabjek()">🔄 Format Sabjek</button>
+                    <button class="btn btn-warning" onclick="clearInput()">🗑️ Clear</button>
+                </div>
+            </div>
+            
+            <!-- Output Section -->
+            <div class="card">
+                <h2>📄 Output Format (B1, B2...)</h2>
+                
+                <div class="stats-bar">
+                    <span>📊 Jumlah Rekod</span>
+                    <span id="recordCount">14 rekod</span>
+                </div>
+                
+                <div class="output-area" id="outputArea">
+                    <pre>B1. MUHAMMAD YASIN / 03.10.1993 / IDN / L / E3423026
+B2. ABDUL WAFI / 01.07.1997 / IDN / L / C9657395
+B3. FATHORROSI ASLAM / 01.07.1991 / IDN / L / X5664347
+B4. ACHMAD FAWAID / 06.04.2002 / IDN / L / C8976294
+B5. MUSTOFA / 11.07.1987 / IDN / L / X6326148
+B6. SYAIFUL BAHRI / 06.09.1994 / IDN / L / X3367651
+B7. LILIS SUGIANTI / 09.08.1997 / IDN / P / X3367391
+B8. RUHYATMAN PURNAMA / 01.08.2003 / IDN / L / E8745874
+B9. ROJALI / 06.07.1996 / IDN / L / X3600363
+B10. NGUSMAN ALI / 08.09.1994 / IDN / L / E5319215
+B11. KET SIANG / 07.09.1992 / IDN / L / E5316719
+B12. LINDA HARTATI / 15.10.1979 / IDN / P / E4851629
+B13. YUSNIDA MARHAJI / 04.12.1981 / IDN / P / E5322801
+B14. RINCE DWI NOVELLA / 30.06.1979 / IDN / P / E5084844</pre>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="copyToClipboard()">📋 Copy</button>
+                    <button class="btn btn-primary" onclick="downloadAsText()">⬇️ Download</button>
+                    <button class="btn btn-warning" onclick="clearOutput()">🗑️ Clear</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Format Sabjek Report Polis | Fokus kepada data Sabjek</p>
+        </div>
+    </div>
+    
+    <script>
+        function formatSabjek() {
+            const dataTable = document.getElementById('dataTable').value.trim();
+            
+            if (!dataTable) {
+                alert('Sila paste data dari Excel!');
+                return;
+            }
+            
+            const lines = dataTable.split('\n');
+            let formattedLines = [];
+            let skippedLines = [];
+            
+            lines.forEach((line, index) => {
+                line = line.trim();
+                if (line === '') return;
+                
+                // Split by tab
+                let parts = line.split('\t');
+                
+                // If not tab, try split by multiple spaces
+                if (parts.length === 1 && line.includes('  ')) {
+                    parts = line.split(/\s{2,}/);
+                }
+                
+                if (parts.length >= 5) {
+                    const name = parts[0] || '';
+                    const dob = parts[1] || '';
+                    const nationality = parts[2] || 'IDN';
+                    const gender = parts[3] || '';
+                    const passport = parts[4] || '';
+                    
+                    const bilNumber = index + 1 - skippedLines.length;
+                    formattedLines.push(`B${bilNumber}. ${name} / ${dob} / ${nationality} / ${gender} / ${passport}`);
+                } else {
+                    skippedLines.push(`Baris ${index + 1}: ${line.substring(0, 30)}... (${parts.length} kolom)`);
+                }
+            });
+            
+            // Update record count
+            document.getElementById('recordCount').textContent = `${formattedLines.length} rekod`;
+            
+            // Generate output
+            let output = formattedLines.join('\n');
+            
+            if (skippedLines.length > 0) {
+                output += '\n\n⚠️ Baris tidak diproses:\n' + skippedLines.join('\n');
+            }
+            
+            document.getElementById('outputArea').innerHTML = `<pre>${output}</pre>`;
+        }
+        
+        function clearInput() {
+            document.getElementById('dataTable').value = '';
+            document.getElementById('recordCount').textContent = '0 rekod';
+        }
+        
+        function clearOutput() {
+            document.getElementById('outputArea').innerHTML = '<pre>Output akan dipaparkan di sini...</pre>';
+            document.getElementById('recordCount').textContent = '0 rekod';
+        }
+        
+        function copyToClipboard() {
+            const outputText = document.getElementById('outputArea').innerText;
+            
+            if (outputText.includes('Output akan dipaparkan')) {
+                alert('Tiada output untuk disalin!');
+                return;
+            }
+            
+            navigator.clipboard.writeText(outputText).then(() => {
+                alert('✅ Format sabjek berjaya disalin!');
+            }).catch(() => {
+                alert('Gagal menyalin. Sila copy manual.');
+            });
+        }
+        
+        function downloadAsText() {
+            const outputText = document.getElementById('outputArea').innerText;
+            
+            if (outputText.includes('Output akan dipaparkan')) {
+                alert('Tiada output untuk download!');
+                return;
+            }
+            
+            const blob = new Blob([outputText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sabjek_report_${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Update count when paste
+        document.getElementById('dataTable').addEventListener('paste', function() {
+            setTimeout(() => {
+                const lines = this.value.split('\n').filter(l => l.trim() !== '');
+                document.getElementById('recordCount').textContent = `${lines.length} rekod`;
+            }, 100);
+        });
+        
+        // Initialize count
+        window.onload = function() {
+            const lines = document.getElementById('dataTable').value.split('\n').filter(l => l.trim() !== '');
+            document.getElementById('recordCount').textContent = `${lines.length} rekod`;
+        }
+    </script>
+</body>
+</html>
